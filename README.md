@@ -1,12 +1,8 @@
 # La Cabane Mauricienne website (Next.js)
 
-Edit all texts in `app/page.js` (phone, address, dishes, links) and the photos in `public/dishes/`.
-
-## Run locally
-    npm install
-    npm run dev
+Edit texts, phone, address and links at the top of `app/page.js`.
+Photos are in `public/dishes/`.
 
 ## Deploy on Vercel
-1. Put this folder in a GitHub repository.
+1. Put all these files in a GitHub repository.
 2. On vercel.com choose "Add New Project", import the repository, click Deploy.
-3. Later, add the restaurant's own domain in Project Settings, Domains.

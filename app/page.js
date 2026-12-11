@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Jiggle from "./Jiggle";
 
 // Edit the restaurant details here.
 const PHONE_DISPLAY = "+230 5711 4817";
@@ -6,8 +7,8 @@ const PHONE_LINK = "tel:+23057114817";
 const WHATSAPP_LINK = "https://wa.me/23057114817";
 const MAPS_LINK = "https://maps.google.com/?cid=2044237961476878193";
 const ADDRESS = "[Street name or landmark], Grand Baie, Mauritius";
-const FACEBOOK = "#"; // add the Facebook page link
-const INSTAGRAM = "#"; // add the Instagram link
+const FACEBOOK = "https://www.facebook.com/p/La-Cabane-Mauricienne-61567230602335/";
+const INSTAGRAM = "https://www.instagram.com/lacabanemauricienne/";
 
 const dishes = [
   { img: "grilled-fish", alt: "Grilled fish with salad and rice", name: "Grilled fresh fish", text: "Catch of the day, perfectly seasoned, served with rice and a crisp salad." },
@@ -21,6 +22,27 @@ const reasons = [
   { title: "Clean, calm and welcoming", text: "A tidy, airy place where you can relax, with a warm welcome from the first minute." },
   { title: "Fair prices, generous plates", text: "Authentic local food at honest prices, so everyone leaves happy and full." },
 ];
+
+function Hibiscus({ small }) {
+  return (
+    <svg className={small ? "flower small" : "flower"} viewBox="0 0 100 100" aria-hidden="true">
+      <g fill="#e02a3a" stroke="#8b1220" strokeWidth="1.5">
+        <ellipse cx="50" cy="27" rx="16" ry="24" />
+        <ellipse cx="50" cy="27" rx="16" ry="24" transform="rotate(72 50 50)" />
+        <ellipse cx="50" cy="27" rx="16" ry="24" transform="rotate(144 50 50)" />
+        <ellipse cx="50" cy="27" rx="16" ry="24" transform="rotate(216 50 50)" />
+        <ellipse cx="50" cy="27" rx="16" ry="24" transform="rotate(288 50 50)" />
+      </g>
+      <circle cx="50" cy="50" r="9" fill="#8b1220" />
+      <path d="M50 50L70 26" stroke="#f5c542" strokeWidth="3" strokeLinecap="round" />
+      <g fill="#f5c542">
+        <circle cx="70" cy="26" r="4" />
+        <circle cx="75" cy="31" r="3" />
+        {!small && <circle cx="65" cy="22" r="3" />}
+      </g>
+    </svg>
+  );
+}
 
 export default function Home() {
   return (
@@ -68,6 +90,11 @@ export default function Home() {
               Images for illustration. View prices at the menu. Ask about our infused rum tasting. Menu and availability
               may change, so please call to confirm.
             </p>
+            <div className="flowers">
+              <span className="clickme">Click me!</span>
+              <Hibiscus small />
+              <Hibiscus />
+            </div>
           </div>
         </section>
 
@@ -111,8 +138,8 @@ export default function Home() {
               <div>
                 <h3>Follow us</h3>
                 <p>
-                  <a href={FACEBOOK}>Facebook [add link]</a><br />
-                  <a href={INSTAGRAM}>Instagram [add link]</a>
+                  <a href={FACEBOOK}>Facebook</a><br />
+                  <a href={INSTAGRAM}>Instagram</a>
                 </p>
               </div>
             </div>
@@ -123,6 +150,7 @@ export default function Home() {
       <footer>
         <div className="wrap">© La Cabane Mauricienne, Grand Baie. Authentic Mauritian food, made with love.</div>
       </footer>
+      <Jiggle />
     </>
   );
 }
