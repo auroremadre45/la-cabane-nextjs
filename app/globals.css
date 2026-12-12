@@ -61,15 +61,37 @@ h2::after{content:"";display:block;width:56px;height:5px;border-radius:5px;backg
 .contact h3{color:#8b1220}
 .dish{border:3px solid transparent;background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(135deg,#f6f6f6 0%,#9b9b9b 30%,#e8e8e8 50%,#6f6f6f 75%,#d4d4d4 100%) border-box}
 .dish img{border-bottom:3px solid #9b9b9b}
-.dish div{background:#d62828}
+.dish div{background:#a01822}
 .dish h3,.dish p{color:#ffffff}
 .hero{padding-bottom:24px}
 #menu{padding-top:28px}
 .dish{display:flex;flex-direction:column}.dish img{flex:none}.dish div{flex:1}
-.flowers{display:flex;justify-content:flex-end;align-items:flex-end;gap:6px;margin-top:14px}.flower{display:block;width:104px;height:104px}.flower{--tilt:0deg;rotate:var(--tilt);cursor:pointer;-webkit-tap-highlight-color:transparent}.flower.small{width:60px;height:60px;--tilt:-18deg;margin-right:-14px}
+.flowers{display:flex;justify-content:flex-end;align-items:flex-end;gap:6px;margin-top:14px}.flower{display:block;width:104px;height:104px}.flower{--tilt:0deg;--open:1;--py:0px;rotate:var(--tilt);translate:0 var(--py)}.flower.small{width:60px;height:60px;--tilt:-18deg;margin-right:-14px}
 .clickme{position:relative;align-self:center;margin-right:20px;background:#8b1220;color:#ffffff;font-size:.8rem;font-weight:700;line-height:1;padding:7px 12px;border-radius:999px;white-space:nowrap}
 .clickme::after{content:"";position:absolute;right:-7px;top:50%;margin-top:-6px;border-left:8px solid #8b1220;border-top:6px solid transparent;border-bottom:6px solid transparent}
 @keyframes jig{0%,100%{rotate:var(--tilt);scale:1}15%{rotate:calc(var(--tilt) - 14deg);scale:1.12}30%{rotate:calc(var(--tilt) + 12deg)}45%{rotate:calc(var(--tilt) - 9deg)}60%{rotate:calc(var(--tilt) + 6deg)}80%{rotate:calc(var(--tilt) - 3deg)}}
 @media (prefers-reduced-motion:no-preference){.flower.jiggle{animation:jig .7s ease-in-out}}
+.facts{flex-direction:column;gap:6px}
+.name{position:relative}
+.name::after{content:attr(data-text);position:absolute;inset:0;color:#fff;clip-path:circle(160px at var(--cx,-999px) var(--cy,-999px));pointer-events:none}
+.petal{transform-box:view-box;transform-origin:50px 50px;transform:rotate(var(--a)) scale(calc(.4 + .6*var(--open)),calc(.5 + .5*var(--open)))}
+.rating{margin-bottom:18px}.rhead{display:inline-flex;align-items:center;gap:10px;font:800 1.25rem/1 var(--font-body),sans-serif;color:#8b1220}
+.rating summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:10px;font:800 1.25rem/1 var(--font-body),sans-serif;color:#8b1220}
+.rating summary::-webkit-details-marker{display:none}
+.stars{color:#c8102e;letter-spacing:2px}
+.arrow{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#8b1220;color:#fff;font-size:.9rem;transition:transform .2s}
+.rating[open] .arrow{transform:rotate(180deg)}
+.rbox{margin-top:16px}
+.rview{overflow:hidden;padding:4px 0 12px}.rtrack{display:flex;gap:16px;width:max-content;animation:rscroll 70s linear infinite}
+.rview:hover .rtrack,.rview:focus-within .rtrack{animation-play-state:paused}
+@keyframes rscroll{to{transform:translateX(calc(-50% - 8px))}}
+@media (prefers-reduced-motion:reduce){.rview{overflow-x:auto}.rtrack{animation:none}}
+.rtrack::-webkit-scrollbar{display:none}
+.rcard{flex:0 0 300px;background:var(--surface);border:2px solid #8b1220;border-radius:16px;padding:16px}
+.rcard p{margin:6px 0 0}.rcard .extra{font-size:.85rem;font-weight:700;color:#8b1220}.rcard .who{color:var(--muted);font-size:.9rem}
+.rtools{display:flex;align-items:center;gap:12px;margin-top:6px}
+.rbtn{width:36px;height:36px;border-radius:50%;border:0;background:#8b1220;color:#fff;font-size:1.2rem;line-height:1;cursor:pointer}
+.rslide{flex:1;accent-color:#8b1220;height:28px}
+.more{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-weight:700;color:#8b1220}
 @media (prefers-reduced-motion:no-preference){.btn,.dish{transition:transform .2s,box-shadow .2s}.btn:hover{transform:translateY(-2px)}.dish:hover{transform:translateY(-6px);box-shadow:0 12px 24px rgba(14,59,67,.18)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

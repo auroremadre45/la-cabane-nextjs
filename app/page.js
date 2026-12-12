@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Jiggle from "./Jiggle";
+import Effects from "./Effects";
 
 // Edit the restaurant details here.
 const PHONE_DISPLAY = "+230 5711 4817";
@@ -17,29 +17,42 @@ const dishes = [
   { img: "chicken-curry", alt: "Chicken curry with rice", name: "Chicken curry & rice", text: "Home-style chicken curry with fluffy rice, just like a family kitchen." },
 ];
 
+const reviews = [
+  { name: "Daniel D", text: "La Cabane Mauricienne is a great local restaurant in Grand Baie serving authentic Mauritian cuisine. The food is tasty, generous and very good value for money. Friendly service and a relaxed atmosphere make it a nice place for a casual meal, whether you’re dining in or taking away. Highly recommended!" },
+  { name: "Jarno Vainio", text: "The place itself doesn’t look like much, but don’t let it fool you. The food is amazing. Highly recommend." },
+  { name: "Enrico F", text: "Tania is a great host and a wonderful cook. We have been driven here by AI asking for true local food and have not been disappointed one bit. If you are looking for a great Mauritian food experience look no further. Lovely food, warm vibes, fair prices. Nothing to complain about in a down to earth location right in Grand Baie.", extra: "Food 5 · Service 5 · Atmosphere 5" },
+  { name: "Mina Wina", text: "An excellent restaurant! Delicious food, quality ingredients, and impeccable service. The welcome was warm, the staff attentive, and the atmosphere very pleasant. Everything was perfect from beginning to end. A wonderful discovery. We’ll be back very soon!" },
+];
+// Repeated so the auto-scrolling row always fills the screen.
+const loop = [0, 1].flatMap(() => reviews);
+
 const reasons = [
   { title: "Cooked fresh, with care", text: "Our fish and curries are prepared to order, never rushed, and never overcooked." },
   { title: "Clean, calm and welcoming", text: "A tidy, airy place where you can relax, with a warm welcome from the first minute." },
   { title: "Fair prices, generous plates", text: "Authentic local food at honest prices, so everyone leaves happy and full." },
 ];
 
+const PETALS = [0, 72, 144, 216, 288];
+
 function Hibiscus({ small }) {
   return (
     <svg className={small ? "flower small" : "flower"} viewBox="0 0 100 100" aria-hidden="true">
-      <g fill="#e02a3a" stroke="#8b1220" strokeWidth="1.5">
-        <ellipse cx="50" cy="27" rx="16" ry="24" />
-        <ellipse cx="50" cy="27" rx="16" ry="24" transform="rotate(72 50 50)" />
-        <ellipse cx="50" cy="27" rx="16" ry="24" transform="rotate(144 50 50)" />
-        <ellipse cx="50" cy="27" rx="16" ry="24" transform="rotate(216 50 50)" />
-        <ellipse cx="50" cy="27" rx="16" ry="24" transform="rotate(288 50 50)" />
-      </g>
-      <circle cx="50" cy="50" r="9" fill="#8b1220" />
-      <path d="M50 50L70 26" stroke="#f5c542" strokeWidth="3" strokeLinecap="round" />
+      {PETALS.map((a) => (
+        <g className="petal" style={{ "--a": `${a}deg` }} key={a}>
+          <path d="M50 52C26 44 22 14 38 8C44 5 47 9 50 6C53 9 56 5 62 8C78 14 74 44 50 52Z" fill="#e8333f" stroke="#8b1220" strokeWidth="1.2" />
+          <path d="M50 52C40 46 38 34 50 28C62 34 60 46 50 52Z" fill="#a3121f" opacity=".55" />
+          <path d="M50 48V16M50 48L40 20M50 48L60 20" stroke="#8b1220" strokeWidth="1.1" opacity=".5" fill="none" />
+        </g>
+      ))}
+      <circle cx="50" cy="50" r="6" fill="#5c0a14" />
+      <path d="M50 50L68 22" stroke="#f5c542" strokeWidth="2.6" strokeLinecap="round" />
       <g fill="#f5c542">
-        <circle cx="70" cy="26" r="4" />
-        <circle cx="75" cy="31" r="3" />
-        {!small && <circle cx="65" cy="22" r="3" />}
+        <circle cx="68" cy="22" r="3.2" />
+        <circle cx="72" cy="26" r="2.6" />
+        <circle cx="64" cy="19" r="2.6" />
+        {!small && <circle cx="70" cy="18" r="2.4" />}
       </g>
+      <circle cx="60" cy="31" r="2" fill="#c8102e" />
     </svg>
   );
 }
@@ -49,7 +62,7 @@ export default function Home() {
     <>
       <header className="hero">
         <div className="wrap">
-          <p className="name">La Cabane Mauricienne · Grand Baie, Mauritius</p>
+          <p className="name" data-text="La Cabane Mauricienne · Grand Baie, Mauritius">La Cabane Mauricienne · Grand Baie, Mauritius</p>
           <h1>Real Mauritian home cooking, made with love.</h1>
           <p className="lead">
             Fresh fish, fragrant curries and generous plates, cooked by Tania in a clean, airy little hut in the heart of
@@ -58,7 +71,6 @@ export default function Home() {
           <div className="btns">
             <a className="btn call" href={PHONE_LINK}>Call to order: {PHONE_DISPLAY}</a>
             <a className="btn wa" href={WHATSAPP_LINK}>Order on WhatsApp</a>
-            <a className="btn map" href={MAPS_LINK}>Get directions</a>
           </div>
           <div className="facts">
             <span>Rated 5.0 on Google</span>
@@ -91,7 +103,6 @@ export default function Home() {
               may change, so please call to confirm.
             </p>
             <div className="flowers">
-              <span className="clickme">Click me!</span>
               <Hibiscus small />
               <Hibiscus />
             </div>
@@ -100,7 +111,26 @@ export default function Home() {
 
         <section className="why">
           <div className="wrap">
-            <span className="badge">5.0 stars from 50 Google reviews</span>
+            <div className="rating">
+              <div className="rhead">
+                <span className="stars" aria-hidden="true">★★★★★</span> 5.0 stars
+              </div>
+              <div className="rbox">
+                <div className="rview" aria-label="Guest reviews">
+                  <div className="rtrack">
+                    {[...loop, ...loop].map((r, idx) => (
+                      <article className="rcard" key={idx} aria-hidden={idx >= reviews.length ? "true" : undefined}>
+                        <div className="stars" aria-hidden="true">★★★★★</div>
+                        <p>{r.text}</p>
+                        {r.extra && <p className="extra">{r.extra}</p>}
+                        <p className="who">{r.name}</p>
+                      </article>
+                    ))}
+                  </div>
+                </div>
+                <a className="more" href={MAPS_LINK}>More reviews on Google <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
             <h2>Why La Cabane Mauricienne?</h2>
             <p className="sub">Guests keep coming back for the same few reasons.</p>
             <ul>
@@ -150,7 +180,7 @@ export default function Home() {
       <footer>
         <div className="wrap">© La Cabane Mauricienne, Grand Baie. Authentic Mauritian food, made with love.</div>
       </footer>
-      <Jiggle />
+      <Effects />
     </>
   );
 }
